@@ -28,6 +28,7 @@ export const authMiddleware = async (
 
     next();
   } catch (error) {
+    console.log("Error is ", error);
     throw new Error("UnAuthorized Access Denied");
   }
 };

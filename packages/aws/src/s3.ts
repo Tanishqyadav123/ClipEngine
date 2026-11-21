@@ -6,7 +6,6 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { dbClient } from "@repo/db/client";
 import { AWS_S3_BUCKET, client } from "./configuration.s3.js";
-import { compose } from "node:stream";
 
 export const initilizeUpload = async ({
   fileName,

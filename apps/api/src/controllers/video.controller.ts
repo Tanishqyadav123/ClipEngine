@@ -98,6 +98,7 @@ export const initializeVideoUploadService = asyncHandler(
         uploadId: response.UploadId,
         key: response.Key,
         chunks: partsPreSignedUrlData,
+      chunkSize: process.env.CHUNK_SIZE!,
       });
     } catch (error) {
       console.log(error);

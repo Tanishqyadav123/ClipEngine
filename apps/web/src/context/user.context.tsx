@@ -8,7 +8,6 @@ import {
 import z from "zod";
 import { signUpUserSchema, signInUserSchema } from "@repo/validation";
 import { axiosInstance } from "@/utls/axios.instance";
-import axios from "axios";
 export interface UserContextType {
   handleSignUpUser: (data: z.infer<typeof signUpUserSchema>) => Promise<void>;
   handleSignInUser: (data: z.infer<typeof signInUserSchema>) => Promise<void>;

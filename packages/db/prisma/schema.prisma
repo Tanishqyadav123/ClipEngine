@@ -56,9 +56,9 @@ model VideoPart {
 // Model for the extracted audio file per video by FFMpeg :-
 model ExtractedAudio {
   id           String      @id @default(uuid())
-  filename     String // Same as video name we uploaded
+  s3Key        String
   mimetype     String
-  fileSize     Decimal // Store in bytes
+  fileSize     Decimal? // Store in bytes
   videoId      String      @unique
   VideoDetails UploadVideo @relation(fields: [videoId], references: [id])
 }

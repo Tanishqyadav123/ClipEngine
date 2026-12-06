@@ -20,6 +20,9 @@ import {
   getVideoDetails,
   updateVideoStatus,
 } from "../repository/vide.repo.js";
+import { sendEventToTopic } from "../utils/sendKafkaEvent.js";
+import { VideoUploadedPayloadInterface } from "../types/video.types.js";
+import { KafkaTopic } from "@repo/validation";
 export const getAllUserVideo = asyncHandler(
   async (req: Request, res: Response) => {
     return res.json({
@@ -98,7 +101,7 @@ export const initializeVideoUploadService = asyncHandler(
         uploadId: response.UploadId,
         key: response.Key,
         chunks: partsPreSignedUrlData,
-      chunkSize: process.env.CHUNK_SIZE!,
+        chunkSize: process.env.CHUNK_SIZE!,
       });
     } catch (error) {
       console.log(error);
@@ -169,8 +172,31 @@ export const completeVideoUploadController = asyncHandler(
     }
 
     // Update the status of file uploaded :-
-    await updateVideoStatus(videoDetails.id, UploadStatusEnum.uploaded);
+    const videDetails = await updateVideoStatus(
+      videoDetails.id,
+      UploadStatusEnum.uploaded,
+    );
 
+    console.log(
+      "About to send the event to the Kafka Topic",
+      KafkaTopic.VIDEO_UPLOAD_EVENT,
+    );
+    // Publish the event to the Kafka Topic :-
+    const payload: VideoUploadedPayloadInterface = {
+      videoId: videDetails.id,
+      mimeType: videDetails.mimeType,
+      s3Key: videDetails.s3Key,
+      userId: videDetails.userId,
+    };
+    sendEventToTopic({
+      data: payload,
+      key: payload.videoId,
+      topic: KafkaTopic.VIDEO_UPLOAD_EVENT,
+    });
+
+    console.log(
+      `Sent ${KafkaTopic.VIDEO_UPLOAD_EVENT} Topic Event for Video ${payload.videoId} `,
+    );
     return responseHandler(res, 200, "File Uploaded completed on S3");
   },
 );

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "kafka:partition" : "tsx src/kafka/admin.ts"
   },
   "keywords": [],
   "author": "",
@@ -29,6 +30,7 @@
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "kafkajs": "^2.2.4",
     "zod": "^4.6.7"
   }
 }

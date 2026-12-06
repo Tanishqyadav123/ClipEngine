@@ -1,0 +1,28 @@
+{
+  "name": "ffmpeg",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "ffmpeg:worker": "tsx --watch ./src/worker.ts",
+    "ffmpeg:sqs": "tsx --watch ./src/sqs/sqs.consumer.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "^3.1178.0",
+    "@repo/aws": "workspace:*",
+    "@repo/db": "workspace:*",
+    "@repo/validation": "workspace:*",
+    "dotenv": "^18.0.9",
+    "kafkajs": "^2.2.4"
+  }
+}

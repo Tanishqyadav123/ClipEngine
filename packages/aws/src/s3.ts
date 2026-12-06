@@ -2,10 +2,13 @@ import {
   CompleteMultipartUploadCommand,
   CreateMultipartUploadCommand,
   UploadPartCommand,
+  GetObjectCommand,
+  PutObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { dbClient } from "@repo/db/client";
 import { AWS_S3_BUCKET, client } from "./configuration.s3.js";
+import { readFile } from "node:fs/promises";
 
 export const initilizeUpload = async ({
   fileName,
@@ -97,5 +100,37 @@ export const completeFileUploadToS3 = async ({
 
   console.log("Complete upload response ", response);
 
+  return response;
+};
+
+// Function for get Object from S3 :-
+export const getFileObjectFromS3 = async (s3Key: string) => {
+  console.log("Before GetObject Command ", Date.now());
+  const getObjectCmd = new GetObjectCommand({
+    Bucket: AWS_S3_BUCKET!,
+    Key: s3Key,
+  });
+
+  console.log("After GetObject Command ", Date.now());
+  const response = await client.send(getObjectCmd);
+  return response.Body;
+};
+
+export const putFileToS3 = async ({
+  filePath,
+  key,
+}: {
+  filePath: string;
+  key: string;
+}) => {
+  const file = await readFile(filePath);
+  const putObjectCmd = new PutObjectCommand({
+    Bucket: AWS_S3_BUCKET,
+    Body: file,
+    Key: key,
+  });
+
+  const response = await client.send(putObjectCmd);
+  console.log(response, "Put Object to s3");
   return response;
 };

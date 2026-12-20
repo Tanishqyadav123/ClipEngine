@@ -11,6 +11,7 @@ export enum UploadStatusEnum {
 export enum KafkaTopic {
   VIDEO_UPLOAD_EVENT = "video-upload-event",
   AUDIO_EXTRACTED_EVENT = "audio-extracted",
+  TRANSCRIPTION_DONE = "transcription-done",
 }
 
 export interface SendEventKafkaTopicInterface {

@@ -90,6 +90,7 @@ export const convertVideoToAudioFile = async ({
         s3Key: audioFileKey,
         videoId,
         size: audioFileResponse.Size,
+        audioId: audioSavedResponse.id,
       },
       key: audioSavedResponse.id,
       topic: KafkaTopic.AUDIO_EXTRACTED_EVENT,

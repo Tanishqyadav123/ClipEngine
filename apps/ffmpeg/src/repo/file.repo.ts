@@ -27,12 +27,21 @@ export const saveAudioFile = async ({
   videoId,
   size,
 }: SaveAudioFileInterface) => {
-  return await dbClient.extractedAudio.create({
-    data: {
+  return await dbClient.extractedAudio.upsert({
+    create: {
       videoId,
       mimetype,
       s3Key,
       fileSize: size,
+    },
+    update: {
+      videoId,
+      mimetype,
+      s3Key,
+      fileSize: size,
+    },
+    where: {
+      videoId: videoId,
     },
   });
 };

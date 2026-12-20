@@ -1,6 +1,4 @@
-import {
-  ReceiveMessageCommand,
-} from "@aws-sdk/client-sqs";
+import { ReceiveMessageCommand } from "@aws-sdk/client-sqs";
 import { sqsClient } from "./client.js";
 import { ConvertToAudioFileSQSInput } from "../types/worker.types.js";
 import { convertVideoToAudioFile } from "../helpers/convertToAudioFile.js";
@@ -38,11 +36,7 @@ async function pollMessage() {
           videoId: messagePayload.videoId,
           status: UploadStatusEnum.processing,
         });
-        await convertVideoToAudioFile(messagePayload);
-
-
-        // Publish an Kafka event on Topic (AUDIO_EXTRACTED) for transcription service :-
-        // Pending...
+        await convertVideoToAudioFile(messagePayload); // Event already publish on the audio-extracted-event in this function
       }
     } catch (error) {
       console.error("[SQS Consumer] Error in poll/process loop:", error);

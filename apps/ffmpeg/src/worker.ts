@@ -22,9 +22,9 @@ const ffmPegConsumer = async () => {
   let audioFolderPath = path.join(path.resolve(), "src", "files", "audio");
 
   checkIfFolderExist(videoFolderPath) === false &&
-    await mkdir(videoFolderPath, { recursive: true });
+    (await mkdir(videoFolderPath, { recursive: true }));
   checkIfFolderExist(audioFolderPath) === false &&
-    await mkdir(audioFolderPath, { recursive: true });
+    (await mkdir(audioFolderPath, { recursive: true }));
 
   try {
     consumer.subscribe({
